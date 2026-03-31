@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- saved from url=(0066)file:///C:/Users/lawessels/Downloads/namibia_board_exercise_2.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Board Exercise — Namibia Life Insurance Co.</title>
 <style>
@@ -9,18 +9,18 @@
 
 :root {
   --ink: #111827;
-  --paper: #f5f0e8;
-  --paper-dark: #ede8dc;
-  --teal: #0f5f5a;
-  --teal-light: #d0e9e7;
-  --amber: #c47c1a;
-  --amber-light: #fef3dc;
-  --red: #991b1b;
-  --red-light: #fde8e8;
-  --green: #14532d;
-  --green-light: #dcfce7;
+  --paper: #f4f6fb;
+  --paper-dark: #e8ecf5;
+  --teal: #1a2744;
+  --teal-light: #dce3f0;
+  --amber: #c0152a;
+  --amber-light: #fde8ea;
+  --red: #c0152a;
+  --red-light: #fde8ea;
+  --green: #1a2744;
+  --green-light: #dce3f0;
   --muted: #6b7280;
-  --border: #ccc4b0;
+  --border: #c5cde0;
   --white: #fff;
 }
 
@@ -144,12 +144,12 @@ body {
 
 .hero h1 em {
   font-style: italic;
-  color: #7fd6d0;
+  color: #a8b8d8;
 }
 
 .hero-sub {
   font-size: 15px;
-  color: rgba(255,255,255,0.72);
+  color: rgba(255,255,255,0.78);
   max-width: 520px;
   line-height: 1.6;
   margin-top: 8px;
@@ -268,7 +268,7 @@ body {
   letter-spacing: 3px;
   text-transform: uppercase;
   font-weight: 700;
-  color: #7fd6d0;
+  color: #a8b8d8;
   margin-bottom: 14px;
 }
 
@@ -281,7 +281,7 @@ body {
 .gloss-item dt {
   font-size: 13px;
   font-weight: 600;
-  color: #7fd6d0;
+  color: #a8b8d8;
   margin-bottom: 2px;
 }
 
@@ -430,7 +430,7 @@ body {
   margin-bottom: 8px;
 }
 
-.sol-hero p { font-size: 15px; color: rgba(255,255,255,0.72); max-width: 500px; }
+.sol-hero p { font-size: 15px; color: rgba(255,255,255,0.78); max-width: 500px; }
 
 .sol-tag {
   font-size: 11px;
@@ -500,8 +500,8 @@ body {
 .sol-bullet.green { background: var(--green); }
 
 .rationale {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: #f4f6fb;
+  border: 1px solid #c5cde0;
   border-left: 4px solid var(--green);
   border-radius: 3px;
   padding: 20px 22px;
@@ -520,7 +520,7 @@ body {
 .rationale p {
   font-size: 14.5px;
   line-height: 1.75;
-  color: #14532d;
+  color: #1a2744;
 }
 
 .rationale strong { font-weight: 700; }
@@ -543,7 +543,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.5px;
   margin-bottom: 5px;
-  color: #7fd6d0;
+  color: #a8b8d8;
 }
 
 .key-insight p { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.85); }
@@ -586,7 +586,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
 <div class="topbar">
   <div class="topbar-left">Actuarial Board Simulation · Namibia</div>
   <div class="topbar-tabs">
-    <button class="tab-btn active" onclick="switchTab(&#39;exercise&#39;, this)">📋 Exercise</button>
+    <button class="tab-btn active" onclick="switchTab('exercise', this)">📋 Exercise</button>
     <button class="tab-btn" id="sol-tab-btn" onclick="promptPassword(this)">🔒 Facilitator Solution</button>
   </div>
   <div class="topbar-timer">⏱ 10 min</div>
@@ -767,7 +767,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
 
   <div class="sol-content">
 
-    <p style="font-size:14px; color:#4b7a50; margin-bottom:20px; font-style:italic;">💡 <strong>Idea Sparkers</strong> — share these with groups that are stuck during discussion time.</p>
+    <p style="font-size:14px; color:#1a2744; margin-bottom:20px; font-style:italic;">💡 <strong>Idea Sparkers</strong> — share these with groups that are stuck during discussion time.</p>
 
     <div class="sparkers-grid" style="margin-bottom:28px;">
       <div class="sparker">
@@ -929,7 +929,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
   letter-spacing: 0.5px;
   transition: background 0.15s;
 }
-.btn-unlock:hover { background: #0a4a46; }
+.btn-unlock:hover { background: #0f1e38; }
 
 .btn-cancel {
   background: var(--paper-dark);
@@ -959,8 +959,11 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
     <div class="modal-icon">🔒</div>
     <h3>Facilitator Access</h3>
     <p>This section contains the model answer.<br>Enter the facilitator password to continue.</p>
-    <input type="password" id="pw-input" placeholder="••••••••" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="characters" onkeydown="if(event.key===&#39;Enter&#39;)unlockSolution()" oninput="document.getElementById(&#39;pw-input&#39;).classList.remove(&#39;shake&#39;);
-                    document.getElementById(&#39;pw-error&#39;).textContent=&#39;&#39;">
+    <input type="password" id="pw-input" placeholder="••••••••"
+           maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="characters"
+           onkeydown="if(event.key==='Enter')unlockSolution()"
+           oninput="document.getElementById('pw-input').classList.remove('shake');
+                    document.getElementById('pw-error').textContent=''"/>
     <div class="error-msg" id="pw-error"></div>
     <div class="modal-btns">
       <button class="btn-cancel" onclick="closeModal()">Cancel</button>
@@ -1019,6 +1022,5 @@ function handleOverlayClick(e) {
   if (e.target === document.getElementById('pw-overlay')) closeModal();
 }
 </script>
-
-
-</body></html>
+</body>
+</html>
