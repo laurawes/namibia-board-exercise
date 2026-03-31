@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/lawessels/Downloads/namibia_board_exercise_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board Exercise — Namibia Life Insurance Co.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --ink: #111827;
+  --paper: #f5f0e8;
+  --paper-dark: #ede8dc;
+  --teal: #0f5f5a;
+  --teal-light: #d0e9e7;
+  --amber: #c47c1a;
+  --amber-light: #fef3dc;
+  --red: #991b1b;
+  --red-light: #fde8e8;
+  --green: #14532d;
+  --green-light: #dcfce7;
+  --muted: #6b7280;
+  --border: #ccc4b0;
+  --white: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ═══ TOP BAR ═══ */
+.topbar {
+  background: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-left {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+
+.topbar-tabs {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+  align-items: flex-end;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 20px;
+  height: 42px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.6);
+  border-radius: 4px 4px 0 0;
+  transition: all 0.18s;
+}
+
+.tab-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+.tab-btn.active {
+  background: var(--paper);
+  color: var(--teal);
+}
+
+.topbar-timer {
+  background: var(--amber);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* ═══ PANELS ═══ */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ═══ HERO ═══ */
+.hero {
+  background: var(--teal);
+  color: #fff;
+  padding: 48px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  border: 40px solid rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 160px; height: 160px;
+  border: 24px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+}
+
+.hero-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(28px, 5vw, 52px);
+  line-height: 1.1;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: #7fd6d0;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.72);
+  max-width: 520px;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+/* ═══ MAIN CONTENT ═══ */
+.content { max-width: 860px; margin: 0 auto; padding: 36px 32px 60px; }
+
+/* ═══ SECTION ═══ */
+.section { margin-bottom: 40px; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.section-num {
+  width: 32px; height: 32px;
+  background: var(--teal);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.section-head h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--teal);
+}
+
+.section > p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #374151;
+  margin-bottom: 14px;
+}
+
+/* ═══ PRODUCT CARDS ═══ */
+.product-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: 3px;
+  padding: 16px;
+}
+
+.product-card .p-icon { font-size: 24px; margin-bottom: 8px; }
+
+.product-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 15px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--teal);
+}
+
+.product-card p { font-size: 13px; color: #4b5563; line-height: 1.55; }
+
+/* ═══ EFFECTS ═══ */
+.effects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.effect {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.effect-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.effect h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.effect p { font-size: 13px; color: #4b5563; line-height: 1.55; }
+
+/* ═══ GLOSSARY ═══ */
+.glossary {
+  background: var(--ink);
+  color: #e5e7eb;
+  border-radius: 4px;
+  padding: 20px 24px;
+  margin: 18px 0;
+}
+
+.gloss-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #7fd6d0;
+  margin-bottom: 14px;
+}
+
+.gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 28px;
+}
+
+.gloss-item dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7fd6d0;
+  margin-bottom: 2px;
+}
+
+.gloss-item dd {
+  font-size: 13px;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+/* ═══ DOMINO CHAIN ═══ */
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+
+.chain-node {
+  background: var(--teal-light);
+  border: 1px solid var(--teal);
+  border-radius: 3px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.chain-arrow {
+  font-size: 16px;
+  color: var(--amber);
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+/* ═══ TASK BOX ═══ */
+.task-box {
+  background: var(--amber-light);
+  border: 1px solid #f0c97a;
+  border-left: 4px solid var(--amber);
+  border-radius: 3px;
+  padding: 22px 24px;
+  margin: 18px 0;
+}
+
+.task-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+
+.task-box h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px;
+  font-weight: 400;
+  margin-bottom: 14px;
+  color: #7a4a00;
+}
+
+.task-qs { list-style: none; padding: 0; }
+
+.task-qs li {
+  display: flex;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0c97a;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #5c3700;
+}
+
+.task-qs li:last-child { border-bottom: none; }
+
+.q-num {
+  width: 22px; height: 22px;
+  background: var(--amber);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ═══ SPARKERS ═══ */
+.sparkers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.sparker {
+  background: #fff;
+  border: 1px dashed var(--border);
+  border-radius: 3px;
+  padding: 14px;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  cursor: default;
+}
+
+.sparker:hover {
+  border-color: var(--teal);
+  box-shadow: 0 2px 12px rgba(15,95,90,0.1);
+}
+
+.spark-cat {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.sparker p { font-size: 13px; line-height: 1.55; color: #374151; }
+
+/* ═══ SOLUTION PANEL ═══ */
+.sol-hero {
+  background: var(--green);
+  color: #fff;
+  padding: 36px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.sol-hero::before {
+  content: '✓';
+  position: absolute;
+  right: 40px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 120px;
+  color: rgba(255,255,255,0.06);
+  font-weight: 900;
+}
+
+.sol-hero h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.sol-hero p { font-size: 15px; color: rgba(255,255,255,0.72); max-width: 500px; }
+
+.sol-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 10px;
+}
+
+.sol-content { max-width: 860px; margin: 0 auto; padding: 36px 32px 60px; }
+
+.sol-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.sol-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+}
+
+.sol-card-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.sol-card-label.st { color: var(--red); }
+.sol-card-label.lt { color: var(--green); }
+
+.sol-card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.sol-list { list-style: none; padding: 0; }
+
+.sol-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #374151;
+  display: flex;
+  gap: 10px;
+}
+
+.sol-list li:last-child { border-bottom: none; }
+
+.sol-bullet {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.sol-bullet.red { background: var(--red); }
+.sol-bullet.green { background: var(--green); }
+
+.rationale {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 4px solid var(--green);
+  border-radius: 3px;
+  padding: 20px 22px;
+  margin-top: 6px;
+}
+
+.rat-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.rationale p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #14532d;
+}
+
+.rationale strong { font-weight: 700; }
+
+.key-insight {
+  background: var(--teal);
+  color: #fff;
+  border-radius: 4px;
+  padding: 18px 22px;
+  margin-top: 18px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.key-insight .ki-icon { font-size: 28px; flex-shrink: 0; }
+
+.key-insight h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  color: #7fd6d0;
+}
+
+.key-insight p { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.85); }
+
+/* ═══ DIVIDER ═══ */
+hr.div { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ═══ TIMER STRIP ═══ */
+.time-strip {
+  background: var(--amber-light);
+  border: 1px solid #f0c97a;
+  border-radius: 3px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  font-size: 13.5px;
+  color: #7a4a00;
+  font-weight: 500;
+}
+
+.time-strip .t-icon { font-size: 20px; }
+
+@media (max-width: 640px) {
+  .topbar { padding: 0 16px; }
+  .topbar-left { display: none; }
+  .hero, .sol-hero { padding: 32px 20px; }
+  .content, .sol-content { padding: 24px 18px 40px; }
+  .product-row, .sparkers-grid, .sol-cols { grid-template-columns: 1fr; }
+  .effects-grid { grid-template-columns: 1fr; }
+  .gloss-grid { grid-template-columns: 1fr; }
+  .chain { gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<div class="topbar">
+  <div class="topbar-left">Actuarial Board Simulation · Namibia</div>
+  <div class="topbar-tabs">
+    <button class="tab-btn active" onclick="switchTab(&#39;exercise&#39;, this)">📋 Exercise</button>
+    <button class="tab-btn" id="sol-tab-btn" onclick="promptPassword(this)">🔒 Facilitator Solution</button>
+  </div>
+  <div class="topbar-timer">⏱ 10 min</div>
+</div>
+
+<!-- ════════════════════════════════ EXERCISE PANEL ════════════════════════════════ -->
+<div id="panel-exercise" class="panel active">
+
+  <div class="hero">
+    <div class="hero-tag">Board Room Simulation · Actuarial Students</div>
+    <h1>Namibia Life Insurance Co.<br><em>A Company at a Crossroads</em></h1>
+    <p class="hero-sub">You are board members of an established Namibian insurer. Sales have been falling — and the clock is ticking. You have 10 minutes to diagnose the problem and agree on a plan.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="time-strip">
+      <span class="t-icon">⏱</span>
+      <span><strong>Suggested timing:</strong> 2 min reading → 5 min group discussion → 3 min agree on your board decision</span>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <h2>The Scene — Who You Are</h2>
+      </div>
+
+      <p>You are members of the <strong>Board of Directors</strong> of <strong>Namibia Life Insurance Company</strong>, a well-established Namibian insurer that has been operating for over 30 years. The company has a strong reputation and a large existing client base.</p>
+
+      <p>Namibia Life sells three types of products:</p>
+
+      <div class="product-row">
+        <div class="product-card">
+          <div class="p-icon">🛡️</div>
+          <h4>Risk Products</h4>
+          <p>Life cover, disability, and dread disease. The client pays monthly premiums; if something bad happens, we pay out. <em>We carry the risk.</em></p>
+        </div>
+        <div class="product-card">
+          <div class="p-icon">🏦</div>
+          <h4>Savings Products</h4>
+          <p>Endowments and investment policies. Clients save money with us over a set period and receive a lump sum at the end.</p>
+        </div>
+        <div class="product-card">
+          <div class="p-icon">🧓</div>
+          <h4>Annuities</h4>
+          <p>Clients hand over a lump sum at retirement and we pay them a guaranteed monthly income for the rest of their life.</p>
+        </div>
+      </div>
+
+      <p><strong>The problem:</strong> For three years in a row, the number of new policies sold has been declining. As a board, you need to understand what this means for the company — and decide what to do.</p>
+    </div>
+
+    <hr class="div">
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">2</div>
+        <h2>What's Actually Going Wrong — The Knock-On Effects</h2>
+      </div>
+
+      <p>Falling sales don't just mean less income today. They set off a chain of problems that compound over time:</p>
+
+      <div class="chain">
+        <div class="chain-node">Fewer new policies sold</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">Book shrinks</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">Higher costs per policy</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">Less profit from new business</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-node">Company relies on old clients</div>
+      </div>
+
+      <div class="effects-grid">
+        <div class="effect">
+          <div class="effect-icon">📉</div>
+          <div>
+            <h4>The In-Force Book is Shrinking</h4>
+            <p>Policies end every year — people die, savings plans mature, clients cancel. If fewer new policies come in than old ones leave, the total number of active policies (the "in-force book") gets smaller each year.</p>
+          </div>
+        </div>
+        <div class="effect">
+          <div class="effect-icon">💸</div>
+          <div>
+            <h4>Unit Expenses Rise</h4>
+            <p>Running the company costs money regardless of how many policies we have — staff, systems, offices. The fewer policies we have to spread those fixed costs over, the more each policy costs us to maintain. This is a rising "unit expense."</p>
+          </div>
+        </div>
+        <div class="effect">
+          <div class="effect-icon">📊</div>
+          <div>
+            <h4>VNB Drops</h4>
+            <p>VNB (Value of New Business) is the estimated profit we expect to earn from the new policies we sell this year. Fewer sales = lower VNB = less future value being created for the company.</p>
+          </div>
+        </div>
+        <div class="effect">
+          <div class="effect-icon">⚠️</div>
+          <div>
+            <h4>Living Off the Past</h4>
+            <p>We're increasingly relying on profits from policies sold years ago to keep the company going. This is unsustainable — those old policies will eventually mature, lapse, or result in claims, and there won't be enough new business to replace them.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glossary">
+        <div class="gloss-label">📖 Key Terms — Plain English</div>
+        <div class="gloss-grid">
+          <dl class="gloss-item">
+            <dt>In-force book</dt>
+            <dd>All the active policies currently being maintained and paid for. Think of it as our "live client base."</dd>
+          </dl>
+          <dl class="gloss-item">
+            <dt>Unit expense</dt>
+            <dd>What it costs the company to administer one policy. Goes up when the book shrinks because fixed costs are spread over fewer policies.</dd>
+          </dl>
+          <dl class="gloss-item">
+            <dt>VNB (Value of New Business)</dt>
+            <dd>A measure of the profit we expect to make from newly sold policies. It's how the market judges whether we're growing or dying.</dd>
+          </dl>
+          <dl class="gloss-item">
+            <dt>Lapse</dt>
+            <dd>When a client stops paying and the policy is cancelled before it matures. Bad for us — we lose future premium income.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <hr class="div">
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-num">3</div>
+        <h2>Your Task — The Board Must Decide</h2>
+      </div>
+
+      <p>As a board, you represent the highest level of decision-making in the company. You're not here to manage the day-to-day — you're here to set direction, protect the company's long-term health, and make tough calls.</p>
+
+      <div class="task-box">
+        <div class="task-label">🏛 Board Mandate — Discuss These Questions</div>
+        <h3>Diagnose, Debate &amp; Decide</h3>
+        <ul class="task-qs">
+          <li>
+            <span class="q-num">1</span>
+            <span><strong>Root cause:</strong> Why are sales falling? Is it something external (economy, competition, demographics) or internal (our products, pricing, sales force, distribution channels)?</span>
+          </li>
+          <li>
+            <span class="q-num">2</span>
+            <span><strong>Short-term actions:</strong> What can we do in the next 6–12 months to slow the damage and buy the company time?</span>
+          </li>
+          <li>
+            <span class="q-num">3</span>
+            <span><strong>Long-term strategy:</strong> What one strategic direction does the board commit to for the next 3–5 years? Be specific — "sell more" is not a strategy.</span>
+          </li>
+          <li>
+            <span class="q-num">4</span>
+            <span><strong>Risks:</strong> What could go wrong with your chosen plan? Is there anything that makes it unworkable?</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════ SOLUTION PANEL ════════════════════════════════ -->
+<div id="panel-solution" class="panel">
+
+  <div class="sol-hero">
+    <div class="sol-tag">Facilitator Model Answer</div>
+    <h2>Suggested Board Resolution</h2>
+    <p>Students don't need to reach this exact conclusion — the goal is structured thinking. Use this to guide the debrief and highlight what strong reasoning looks like.</p>
+  </div>
+
+  <div class="sol-content">
+
+    <p style="font-size:14px; color:#4b7a50; margin-bottom:20px; font-style:italic;">💡 <strong>Idea Sparkers</strong> — share these with groups that are stuck during discussion time.</p>
+
+    <div class="sparkers-grid" style="margin-bottom:28px;">
+      <div class="sparker">
+        <div class="spark-cat">💡 Distribution</div>
+        <p>Are we reaching enough clients? Could we partner with banks, retailers, or digital platforms to sell our products through their existing customer base?</p>
+      </div>
+      <div class="sparker">
+        <div class="spark-cat">💡 Product Design</div>
+        <p>Are our products too complex or too expensive? Could simpler, cheaper "entry-level" products attract younger or lower-income clients who currently have no cover?</p>
+      </div>
+      <div class="sparker">
+        <div class="spark-cat">💡 Retention</div>
+        <p>Instead of only chasing new clients, can we stop existing clients from leaving? Flexible payment terms or premium "holidays" during tough times could reduce lapses.</p>
+      </div>
+      <div class="sparker">
+        <div class="spark-cat">💡 Cost Reduction</div>
+        <p>Can we cut the rising unit expenses through automation, outsourcing admin, or reducing office overhead — making us profitable even with a smaller book?</p>
+      </div>
+      <div class="sparker">
+        <div class="spark-cat">💡 New Markets</div>
+        <p>Are there segments we're not serving — like informal sector workers who need micro-insurance, or small businesses needing group risk cover?</p>
+      </div>
+      <div class="sparker">
+        <div class="spark-cat">💡 Strategic Partnership</div>
+        <p>Could merging with or selling to a larger insurer give us access to a bigger distribution network, more capital, and better technology?</p>
+      </div>
+    </div>
+
+    <div class="sol-cols">
+      <div class="sol-card">
+        <div class="sol-card-label st">🔴 Short-Term Actions — Next 6–12 Months</div>
+        <h4>Defend the Existing Book</h4>
+        <ul class="sol-list">
+          <li><span class="sol-bullet red"></span><span><strong>Lapse prevention campaign:</strong> Proactively contact clients who are behind on premiums. Offer temporary premium reductions, payment holidays, or downgraded cover to keep them in-force rather than letting them lapse entirely.</span></li>
+          <li><span class="sol-bullet red"></span><span><strong>Cross-selling to existing clients:</strong> Offer additional benefits (e.g. add dread disease cover to a pure life policy) to current policyholders. It costs far less than acquiring new clients and improves VNB.</span></li>
+          <li><span class="sol-bullet red"></span><span><strong>Operational cost audit:</strong> Identify and cut non-essential spend immediately to reduce unit expenses while the book is under pressure. Every rand saved per policy improves profitability.</span></li>
+          <li><span class="sol-bullet red"></span><span><strong>Sales incentive campaign:</strong> Run a short-term enhanced commission drive through the existing adviser network to push new business volume quickly.</span></li>
+        </ul>
+      </div>
+
+      <div class="sol-card">
+        <div class="sol-card-label lt">🟢 Long-Term Strategy — 3–5 Years</div>
+        <h4>Expand Distribution &amp; Reach New Markets</h4>
+        <ul class="sol-list">
+          <li><span class="sol-bullet green"></span><span><strong>Bancassurance partnership:</strong> Partner with a major retail bank to sell simplified Namibia Life products through the bank's existing branch and app infrastructure. This is the highest-impact move — it multiplies distribution reach without proportional cost.</span></li>
+          <li><span class="sol-bullet green"></span><span><strong>Simple product range for the mass market:</strong> Launch an affordable, easy-to-understand product tier (funeral cover, basic income protection) for clients currently priced out of traditional insurance.</span></li>
+          <li><span class="sol-bullet green"></span><span><strong>Direct digital channel:</strong> Build or buy a direct-to-consumer app/platform so clients can quote, buy and manage policies themselves. Reduces distribution cost and attracts younger, digitally active clients.</span></li>
+          <li><span class="sol-bullet green"></span><span><strong>Predictive lapse management:</strong> Invest in data analytics to identify clients likely to lapse 3–6 months before it happens, enabling early, targeted intervention.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rationale">
+      <div class="rat-label">📐 The Actuarial Logic Behind This Answer</div>
+      <p>The short-term actions are about <strong>defence</strong> — slowing the shrinkage of the in-force book to buy time. The long-term strategy addresses the <strong>root cause</strong>: not enough new business flowing in through existing channels.</p>
+      <p style="margin-top:10px;">Distribution expansion (especially bancassurance) is the most powerful lever because it solves the reach problem without reinventing the company. The bank already has millions of clients; Namibia Life already has licensed products. Combining them creates new premium income at a much lower cost per sale than traditional agents.</p>
+      <p style="margin-top:10px;">Critically: <strong>unit expenses improve automatically as the book grows.</strong> A company with 500,000 policies has the same fixed costs as one with 300,000 — but spreads them across far more policies. Growing the book also compounds VNB, which directly improves the company's value in the eyes of shareholders and regulators.</p>
+    </div>
+
+    <div class="key-insight">
+      <div class="ki-icon">🔑</div>
+      <div>
+        <h4>The Key Takeaway for Students</h4>
+        <p>In insurance, <strong>scale is everything</strong>. A falling book triggers a vicious cycle: higher unit costs → lower profits → less to invest in growth → fewer sales. The board's job is to reverse that cycle — not with a single fix, but with a combination of short-term stabilisation and a long-term strategy that systematically builds volume. Good strategy names <em>who you'll reach, how, and why your plan is sustainable.</em></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* ═══ PASSWORD MODAL ═══ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.visible { display: flex; }
+
+.modal {
+  background: #fff;
+  border-radius: 6px;
+  padding: 32px 28px 24px;
+  width: 88%;
+  max-width: 360px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: popIn 0.18s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.modal-icon { font-size: 36px; margin-bottom: 10px; }
+
+.modal h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.modal p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.modal input {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-align: center;
+  text-transform: uppercase;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+  color: var(--ink);
+  background: var(--paper);
+  transition: border-color 0.15s;
+  margin-bottom: 14px;
+}
+
+.modal input:focus { border-color: var(--teal); }
+.modal input.shake  { animation: shake 0.35s ease; border-color: var(--red); }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}
+
+.modal-btns { display: flex; gap: 10px; }
+
+.btn-unlock {
+  flex: 1;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s;
+}
+.btn-unlock:hover { background: #0a4a46; }
+
+.btn-cancel {
+  background: var(--paper-dark);
+  color: var(--muted);
+  border: none;
+  border-radius: 4px;
+  padding: 12px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-cancel:hover { background: var(--border); }
+
+.error-msg {
+  font-size: 12.5px;
+  color: var(--red);
+  min-height: 18px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+</style>
+
+<!-- PASSWORD MODAL -->
+<div class="modal-overlay" id="pw-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="pw-modal">
+    <div class="modal-icon">🔒</div>
+    <h3>Facilitator Access</h3>
+    <p>This section contains the model answer.<br>Enter the facilitator password to continue.</p>
+    <input type="password" id="pw-input" placeholder="••••••••" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="characters" onkeydown="if(event.key===&#39;Enter&#39;)unlockSolution()" oninput="document.getElementById(&#39;pw-input&#39;).classList.remove(&#39;shake&#39;);
+                    document.getElementById(&#39;pw-error&#39;).textContent=&#39;&#39;">
+    <div class="error-msg" id="pw-error"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-unlock" onclick="unlockSolution()">Unlock 🔓</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var _unlocked = false;
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function promptPassword(btn) {
+  if (_unlocked) {
+    switchTab('solution', btn);
+    return;
+  }
+  document.getElementById('pw-overlay').classList.add('visible');
+  document.getElementById('pw-error').textContent = '';
+  setTimeout(function(){ document.getElementById('pw-input').focus(); }, 80);
+}
+
+function unlockSolution() {
+  var val = document.getElementById('pw-input').value.trim().toUpperCase();
+  if (val === 'NAMIBIA1') {
+    _unlocked = true;
+    closeModal();
+    var btn = document.getElementById('sol-tab-btn');
+    btn.textContent = '🔓 Facilitator Solution';
+    switchTab('solution', btn);
+  } else {
+    var inp = document.getElementById('pw-input');
+    inp.classList.remove('shake');
+    void inp.offsetWidth; // reflow to restart animation
+    inp.classList.add('shake');
+    inp.value = '';
+    document.getElementById('pw-error').textContent = 'Incorrect password — try again.';
+    inp.focus();
+  }
+}
+
+function closeModal() {
+  document.getElementById('pw-overlay').classList.remove('visible');
+  document.getElementById('pw-input').value = '';
+  document.getElementById('pw-error').textContent = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('pw-overlay')) closeModal();
+}
+</script>
+
+
+</body></html>
